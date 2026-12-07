@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "toshiba-ac",
-        "version": "0.2.3",
+        "version": "0.2.4",
         "news": {
+            "0.2.4": {
+                "en": "Security updates of dependencies (ws, node-forge, cross-spawn), no functional changes",
+                "de": "Sicherheitsupdates von Abhängigkeiten (ws, node-forge, cross-spawn), keine funktionalen Änderungen",
+                "ru": "Обновления безопасности зависимостей (ws, node-forge, cross-spawn), без функциональных изменений",
+                "pt": "Atualizações de segurança das dependências (ws, node-forge, cross-spawn), sem alterações funcionais",
+                "nl": "Beveiligingsupdates van afhankelijkheden (ws, node-forge, cross-spawn), geen functionele wijzigingen",
+                "fr": "Mises à jour de sécurité des dépendances (ws, node-forge, cross-spawn), aucune modification fonctionnelle",
+                "it": "Aggiornamenti di sicurezza delle dipendenze (ws, node-forge, cross-spawn), nessuna modifica funzionale",
+                "es": "Actualizaciones de seguridad de las dependencias (ws, node-forge, cross-spawn), sin cambios funcionales",
+                "pl": "Aktualizacje bezpieczeństwa zależności (ws, node-forge, cross-spawn), bez zmian funkcjonalnych",
+                "uk": "Оновлення безпеки залежностей (ws, node-forge, cross-spawn), без функціональних змін",
+                "zh-cn": "依赖项安全更新（ws、node-forge、cross-spawn），无功能变更"
+            },
             "0.2.3": {
                 "en": "Maintenance release without functional changes (code cleanup for the ioBroker repository checker)",
                 "de": "Wartungsversion ohne funktionale Änderungen (Code-Bereinigung für den ioBroker-Repochecker)",
