@@ -130,6 +130,10 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
     ### **WORK IN PROGRESS**
 -->
 
+### 0.2.5 (2027-01-01)
+
+- (Exc3pt10n) Security updates of dependencies (`node-forge`, `axios`, `ws`) found by `npm audit`. No functional changes
+
 ### 0.2.4 (2026-12-07)
 
 - (Exc3pt10n) Security updates of dependencies (`ws`, `node-forge`, `cross-spawn`) found by `npm audit`. No functional changes

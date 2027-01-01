@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "toshiba-ac",
-        "version": "0.2.4",
+        "version": "0.2.5",
         "news": {
+            "0.2.5": {
+                "en": "Security updates of dependencies (node-forge, axios, ws), no functional changes",
+                "de": "Sicherheitsupdates von Abhängigkeiten (node-forge, axios, ws), keine funktionalen Änderungen",
+                "ru": "Обновления безопасности зависимостей (node-forge, axios, ws), без функциональных изменений",
+                "pt": "Atualizações de segurança das dependências (node-forge, axios, ws), sem alterações funcionais",
+                "nl": "Beveiligingsupdates van afhankelijkheden (node-forge, axios, ws), geen functionele wijzigingen",
+                "fr": "Mises à jour de sécurité des dépendances (node-forge, axios, ws), aucune modification fonctionnelle",
+                "it": "Aggiornamenti di sicurezza delle dipendenze (node-forge, axios, ws), nessuna modifica funzionale",
+                "es": "Actualizaciones de seguridad de las dependencias (node-forge, axios, ws), sin cambios funcionales",
+                "pl": "Aktualizacje bezpieczeństwa zależności (node-forge, axios, ws), bez zmian funkcjonalnych",
+                "uk": "Оновлення безпеки залежностей (node-forge, axios, ws), без функціональних змін",
+                "zh-cn": "依赖项安全更新（node-forge、axios、ws），无功能变更"
+            },
             "0.2.4": {
                 "en": "Security updates of dependencies (ws, node-forge, cross-spawn), no functional changes",
                 "de": "Sicherheitsupdates von Abhängigkeiten (ws, node-forge, cross-spawn), keine funktionalen Änderungen",
