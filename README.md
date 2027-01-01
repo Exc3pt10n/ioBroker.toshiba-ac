@@ -2,6 +2,7 @@
 
 # ioBroker.toshiba-ac
 
+[![NPM version](https://img.shields.io/npm/v/iobroker.toshiba-ac.svg)](https://www.npmjs.com/package/iobroker.toshiba-ac)
 [![Test and Release](https://github.com/Exc3pt10n/ioBroker.toshiba-ac/actions/workflows/test-and-release.yml/badge.svg?branch=main)](https://github.com/Exc3pt10n/ioBroker.toshiba-ac/actions/workflows/test-and-release.yml)
 
 Reads and controls Toshiba split air conditioners (single and multi split) via the
@@ -41,11 +42,15 @@ instance and enter the credentials of the Toshiba Home AC Control app.
 Every **indoor unit** appears as its own device, named after the unit name in the app
 (e.g. `toshiba-ac.0.Living_room`). In a **multi split system**, every indoor unit gets its own object tree.
 
+The units are read from the account when the adapter starts. Restart the instance after adding a unit in the app. The object
+id follows the name in the app: after renaming a unit there, the next start creates a new device; delete the old one
+yourself and adjust your scripts.
+
 | State | Type | Writable | Description |
 | --- | --- | --- | --- |
 | `power` | boolean | ✔ | On / off |
 | `mode` | number | ✔ | Operating mode: `1` AUTO, `2` COOL, `3` HEAT, `4` DRY, `5` FAN_ONLY |
-| `targetTemperature` | number | ✔ | Target temperature in °C (17–30, 5–13 in 8 °C frost protection mode) |
+| `targetTemperature` | number | ✔ | Target temperature in whole °C (17–30, 5–13 in 8 °C frost protection mode) |
 | `indoorTemperature` | number | | Room temperature in °C |
 | `outdoorTemperature` | number | | Outdoor temperature in °C |
 | `fanMode` | string | ✔ | `AUTO`, `QUIET`, `LOW`, `MEDIUM_LOW`, `MEDIUM`, `MEDIUM_HIGH`, `HIGH` |
@@ -54,12 +59,21 @@ Every **indoor unit** appears as its own device, named after the unit name in th
 | `meritA` | string | ✔ | Special mode: `OFF`, `ECO`, `HIGH_POWER`, `CDU_SILENT_1/2` (quiet outdoor unit), `HEATING_8C` (8 °C frost protection), `SLEEP_CARE`, `FLOOR`, `COMFORT` |
 | `meritB` | string | ✔ | Fireplace mode `OFF`, `FIREPLACE_1`, `FIREPLACE_2` (only if supported) |
 | `airPureIon` | boolean | ✔ | Plasma ion air purifier (only if supported) |
-| `selfCleaning` | boolean | | Self cleaning is running |
+| `selfCleaning` | boolean | | Self cleaning is running (switching the unit on ends it) |
 | `energyConsumptionYear` | number | | Consumption of the current year in Wh (only if supported) |
-| `info.*` | | | Name, ids, firmware, indoor/outdoor unit model (if provided by the cloud), raw state, last update |
+| `info.*` | | | Name, group in the app, ids, feature flags, firmware, indoor/outdoor unit model (if provided by the cloud), raw state, last update |
 
 The value lists (`states`) of the writable objects only contain the values that the unit supports according
-to the cloud.
+to the cloud. `mode` also accepts the names (e.g. `'HEAT'`), but always reports the number.
+
+Some values of `meritA` and `meritB` depend on the current operating mode; otherwise the adapter logs a warning and restores the
+actual value:
+
+| Value | Possible in |
+| --- | --- |
+| `ECO`, `HIGH_POWER`, `CDU_SILENT_1/2` | AUTO, COOL, HEAT |
+| `HEATING_8C`, `SLEEP_CARE`, `FLOOR`, `FIREPLACE_1/2` | HEAT |
+| `COMFORT`, `OFF` | all modes |
 
 A value written with `ack=false` is sent to the unit. As soon as the unit reports the change, the state is
 confirmed with `ack=true`. Without confirmation, the adapter reads the actual state after 15 seconds.
@@ -95,11 +109,13 @@ the adapter at any time.
 - **Only one active session per account:** according to other integrations, the Toshiba cloud accepts only
   one active session per account. If the app is open at the same time, commands or requests may fail.
   Remedy: create a second account in the app and share the units with it, or use the app rarely.
-- **"Login failed":** check the credentials by logging out and in again in the app.
+- **"Login failed":** check the credentials by logging out and in again in the app. The adapter does
+  not try again on its own after a rejected login: correct the settings or restart the instance.
 - **No real-time updates / `info.connection` stays `false`:** port 8883 blocked? Enable "MQTT over WebSocket".
 - **HTTP 403 for the energy consumption:** the Toshiba cloud often rejects this request. The adapter retries
-  later; `energyConsumptionYear` keeps the last value until then.
-- **HTTP 403 / 429:** the Toshiba cloud limits the request rate. The adapter then waits at least 10 minutes;
+  later, at intervals of up to 6 hours; `energyConsumptionYear` keeps the last value until then.
+- **HTTP 403 / 429:** the Toshiba cloud limits the request rate. The adapter then waits at least 10 minutes,
+  up to 1 hour if it happens again. Real-time updates continue meanwhile;
   do not choose a very short polling interval.
 - For details, set the instance log level to `debug`; the raw states are also in `info.rawState`.
 
@@ -148,6 +164,6 @@ Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
 MIT License – see [LICENSE](LICENSE).
 
-Copyright (c) 2026 Exc3pt10n <kontakt@jansesoft.de>
+Copyright (c) 2026-2027 Exc3pt10n <kontakt@jansesoft.de>
 
 This project is not affiliated with Toshiba Corporation. "Toshiba" is a trademark of its respective owners.

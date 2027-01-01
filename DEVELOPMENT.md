@@ -71,21 +71,13 @@ e.g. via `npm audit fix`), the version must be increased and entered everywhere.
 
 ## Distribution via npm
 
-The adapter is distributed via npm (parameter `npm-package: true` in the central workflow):
+The adapter is distributed via npm (parameter `npm-package: true` in the central workflow, trusted publishing) and is
+listed in the ioBroker repository (latest):
 
 - There is **no** `prepare` script.
 - `common.nogit` is set in `io-package.json`.
 - `@iobroker/testing` stays current (6.x), `admin` as global dependency at least 7.6.20.
 - Installation from GitHub (`…/tarball/…`) is not supported anymore.
-
-One-time steps for the maintainer when the package is published for the first time:
-
-1. After the first release, publish the `.tgz` from the GitHub release once by hand
-   (`npm publish iobroker.toshiba-ac-X.Y.Z.tgz --access public`). Trusted publishing can only be configured
-   once the package exists; the `deploy` job skips versions that already exist.
-2. npmjs → package → Settings → Trusted publishing: GitHub Actions, owner `Exc3pt10n`, repository
-   `ioBroker.toshiba-ac`, workflow `test-and-release.yml`.
-3. Branch protection of `main`: required checks `adapter / ci-result` and `check-and-lint`.
 
 Before a pull request, check the findings of the ioBroker repository checker:
 
